@@ -8,6 +8,8 @@ The [smallest-root theorem](SMALL-ROOTS.md) gives a reciprocal-gamma limit near 
 
 For $n\ge2m-1$ and $m<n$, the [half-density theorem](HALF-DENSITY.md) gives an exact determinant, all simple negative roots, and strict interlacing as cars are added.
 
+Removing one space gives a [limiting nonreal fraction](HALF-DENSITY-BOUNDARY.md) of about 62.1%. The [one-spot interpolation](HALF-DENSITY-PERTURBATION.md) determines how much of the weight correction is needed for the first collision and counts the nonreal roots near that threshold.
+
 ## Exact root counts
 
 Every consecutive pair $E_{n-1},E_n$ strictly interlaces for $2\le n\le16$. The degree of $E_n$ is $n-1$. The first departure from real-rootedness is at length 17, and the number of nonreal roots increases in steps through length 144. The verifier uses integer arithmetic and checks that each row has only simple roots.
