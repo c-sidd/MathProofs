@@ -44,7 +44,7 @@ You can also inspect the [public verification runs](https://github.com/farilyaz/
 
 ## Integer replay
 
-Sort the 256 subsets by their integer weight sums. The sums are all distinct. A flippable pair is an adjacent disjoint pair whose entire orbit under common disjoint translation is adjacent in the same direction. The checker enumerates each adjacent disjoint pair and tests every permitted translate. Exactly 35 pass. For example, the subset containing weights 35, 73, 96, and 192 sums to 396 and immediately precedes the singleton of weight 402. Each of the eight common translates using the remaining weights 143, 420, and 804 is also consecutive.
+Sort the 256 subsets by their integer weight sums. The sums are all distinct. A flippable pair is an adjacent disjoint pair whose entire orbit under common disjoint translation is adjacent in the same direction. The checker enumerates each adjacent disjoint pair and tests every permitted translate. Exactly 35 pass. For example, the subset containing weights 35, 73, 96, and 192 sums to 396 and immediately precedes the singleton of weight 402. Each of the eight common translates using the remaining weights 143, 420, and 804 is also consecutive. See the [worked mask-to-wall example](#worked-wall-example-396-versus-402) below.
 
 The [witness table](witnesses.csv) gives positive integer weights for each flipped order. The mask columns use bit zero for the first weight. For each row, the checker swaps the adjacent endpoints of every translated pair and independently sorts all subset sums for the proposed new weight vector. The lists agree exactly, there are no ties, and the 35 flipped orders are distinct. The certificate uses only integer arithmetic and the Python standard library. No numerical solver is needed to replay it.
 
@@ -57,3 +57,36 @@ For each flip, the original and new weight vectors lie strictly on the same side
 ## Discovery and credit
 
 The example arose from a search over six-weight circular residue orders, followed by lifting a residue pattern to an ordinary subset-sum order with two binary weights. The exact certificates replay the result independently of the search. See the [original conjecture](https://arxiv.org/abs/1103.3938).
+
+## Worked wall example: 396 versus 402
+
+Bit zero corresponds to weight 35. Thus masks **23** (`1+2+4+16`) and **32**
+select `(35,73,96,192)` and `(402)`. Their original gap is `402-396=6`.
+The first row of [witnesses.csv](witnesses.csv) gives the flipped weights
+`(16,32,42,62,84,173,182,348)`: the same sums are 174 and 173, so the reversed gap is 1.
+
+The unused weights 143, 420 and 804 have bits 8, 64 and 128. Their eight common
+translates remain consecutive:
+
+| Common mask | Left mask | Right mask | Original sums | Reversed sums | Equal wall sum |
+| ---: | ---: | ---: | --- | --- | ---: |
+| 0 | 23 | 32 | 396, 402 | 174, 173 | 1440 |
+| 8 | 31 | 40 | 539, 545 | 236, 235 | 1955 |
+| 64 | 87 | 96 | 816, 822 | 356, 355 | 2952 |
+| 72 | 95 | 104 | 959, 965 | 418, 417 | 3467 |
+| 128 | 151 | 160 | 1200, 1206 | 522, 521 | 4332 |
+| 136 | 159 | 168 | 1343, 1349 | 584, 583 | 4847 |
+| 192 | 215 | 224 | 1620, 1626 | 704, 703 | 5844 |
+| 200 | 223 | 232 | 1763, 1769 | 766, 765 | 6359 |
+
+[`wallWeightsFor`](SearlesCertificate.lean) takes `reversedGap * base + originalGap * flipped`.
+Here that is `base + 6*flipped`, giving `(131,265,348,515,696,1440,1512,2892)`.
+The new right-minus-left gap is `1*6 + 6*(-1) = 0`; any common translate adds the
+same weight to both sides. This explains the equalities in the table. The finite
+wall check and the geometric passage to facets are described above.
+
+Replay every displayed sum, gap, mask and original adjacency from this directory:
+
+```sh
+python3 -B replay_wall_example.py
+```
