@@ -11,8 +11,21 @@
 
 namespace {
 
-constexpr int dimension = 8;
+#ifndef SEARLES_DIMENSION
+#define SEARLES_DIMENSION 8
+#endif
+constexpr int dimension = SEARLES_DIMENSION;
+static_assert(dimension >= 2 && dimension <= 8);
 constexpr int subset_count = 1 << dimension;
+constexpr int fibonacci_bound = [] {
+    int a = 0, b = 1;
+    for (int i = 0; i <= dimension; ++i) {
+        const int next = a + b;
+        a = b;
+        b = next;
+    }
+    return a;
+}();
 constexpr int maximum_cap = 134;
 constexpr int maximum_total = 355;
 using Weights = std::array<int, dimension>;
@@ -73,7 +86,7 @@ private:
         const int spacing = remaining * (remaining - 1) / 2;
         const int largest_possible_total =
             bound == Bound::total ? limit : total + remaining * limit - spacing;
-        // Distinct integer subset sums require room for 0 through 255.
+        // Distinct integer subset sums require room for subset_count integers.
         if (largest_possible_total < subset_count - 1)
             return;
 
@@ -94,14 +107,14 @@ private:
             }
             ++checked;
             const int score = flippable_count(weights);
-            if (score > max_score || score > 34) {
+            if (score > max_score || score > fibonacci_bound) {
                 std::cout << "score " << score;
                 for (int entry : weights)
                     std::cout << ' ' << entry;
                 std::cout << std::endl;
             }
             max_score = std::max(max_score, score);
-            counterexamples += score > 34;
+            counterexamples += score > fibonacci_bound;
         }
     }
 
@@ -135,3 +148,4 @@ int main(int argc, char** argv) {
     }
     Search(total ? Bound::total : Bound::largest, limit).run(first, last);
 }
+

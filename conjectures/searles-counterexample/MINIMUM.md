@@ -45,3 +45,23 @@ total cap 355 first 1-40 vectors 1148957 maximum 35 counterexamples 1
 ```
 
 To distribute either replay, add an inclusive range for the first weight. Disjoint ranges covering 1 through 93 partition the largest-weight search, and ranges covering 1 through 40 partition the total-weight search. The C++ enumeration establishes both minimality results. Lean checks the weight-100 witness and its walls, and Python checks the total-355 witness and its flips.
+
+## Fast small-search regression
+
+From this directory, run `python3 -B test_minimum_search.py` with a C++20 compiler
+available as `c++` (or set `CXX`, for example `CXX='clang++'`). The test builds
+three- and four-atom versions of the same optimized search using the test-only
+`SEARLES_DIMENSION` compile definition. Without that definition the eight-atom
+search and its Fibonacci bound 34 are unchanged.
+
+A separate Python enumerator lists every increasing positive vector directly,
+rejects repeated subset sums, and tests all common translates of adjacent disjoint
+pairs. It compares vector count, maximum flip count and counterexample count for
+largest-weight caps 5, 8, 12 and total-weight caps 16, 20. Controls include the tied
+vector `(1,2,3)` and strict vector `(1,2,4)`. The Fibonacci comparison follows the
+chosen dimension rather than hardcoding the eight-atom threshold in test builds.
+
+All ten searches and both controls passed with Python 3.14.6 and Zig 0.13.0's
+C++20 compiler on Windows. The compile-inclusive run took 85 seconds with a cold
+compiler cache. These tests check the small enumerations and pruning; they do not
+replace the exhaustive eight-atom minimality certificates above.
