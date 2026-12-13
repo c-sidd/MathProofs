@@ -56,4 +56,4 @@ For each flip, the original and new weight vectors lie strictly on the same side
 
 ## Discovery and credit
 
-The example arose from a search over six-weight circular residue orders, followed by lifting a residue pattern to an ordinary subset-sum order with two binary weights. The exact certificates replay the result independently of the search. See the [contributors](../../CONTRIBUTORS.md) and the [original conjecture](https://arxiv.org/abs/1103.3938).
+The example arose from a search over six-weight circular residue orders, followed by lifting a residue pattern to an ordinary subset-sum order with two binary weights. The exact certificates replay the result independently of the search. See the [original conjecture](https://arxiv.org/abs/1103.3938).
