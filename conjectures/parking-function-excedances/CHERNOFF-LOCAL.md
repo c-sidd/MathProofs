@@ -22,6 +22,8 @@ There is also a one-sided bound. All high zeros $x$ of $A$ satisfy
 ```
 For $P$ and $D$ the sign is reversed by the change of variable. On the other side, [recurring zeros](CHERNOFF-BAND.md) stay a fixed distance from the axis.
 
+The [odd-frequency expansion](MICROSCOPIC.md) further resolves individual spacing scales. It gives an $O(T^{-2})$ gap bound and confines all sufficiently high zeros of $A$ to the left of the imaginary axis.
+
 ## Moving the saddle contour toward the axis
 
 Write $x=a+iT$ with $T>0$. Fix any $M>1$. We strengthen the [fixed half-plane saddle estimate](CHERNOFF-ZEROS.md#the-saddle-side) to
