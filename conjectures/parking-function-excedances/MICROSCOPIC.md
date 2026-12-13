@@ -16,6 +16,8 @@ The phases depend on $T$. Two consequences are uniform in those phases.
 
 For the [parking limit](PARABOLIC-WINDOW.md) $P(z)$, the relation $z=-2^{5/3}x$ implies that every sufficiently high zero is on the **right**, with $\operatorname{Re}z>32/(5|\operatorname{Im}z|^2)$. The disk conclusion transfers by scaling and conjugation. Thus there are zeros at horizontal distance of order the inverse square of the height near every high level, even though [some zeros recur much farther away](CHERNOFF-BAND.md). For the entire Chernoff density the two reflected families are eventually disjoint, with no high zeros on the imaginary axis. All these statements concern the limiting functions.
 
+The [distance distribution theorem](ZERO-DISTANCE-LAW.md) uses this expansion to show that inverse-square scaled horizontal distances have a limiting probability law with infinite mean.
+
 ## From Airy residues to oscillatory integrals
 
 Begin on the line $w=-1+iv$ with $|v|\le(\log T)^3$. Put $x=iT+w/T^2$. With $-a_j$ the Airy zeros in order of increasing modulus and $b_j=(3\pi(j-1/4)/2)^{2/3}$, the [Airy zero and derivative expansions](https://dlmf.nist.gov/9.9) give
