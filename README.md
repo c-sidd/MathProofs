@@ -1,10 +1,23 @@
 # MathProofs
 
-Counterexamples, proofs and reproducible searches in combinatorics, number theory and probability. Each result links to its argument, its verification files or both.
+Counterexamples, proofs and reproducible searches in combinatorics, number theory and probability.
 
 [![Searles verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml)
 [![Erdős 1100 verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-erdos-1100.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-erdos-1100.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+## Solved!
+
+- **[Searles’ Fibonacci conjecture](#searles-fibonacci-conjecture)** — Disproved both predictions. Eight weights give **35 flippable pairs and 35 facets**, beating the predicted maximum of 34.
+- **[First failure of Searles’ conjecture](conjectures/searles-counterexample/SEVEN.md)** — Both seven-atom maxima are **21**, so eight atoms are the first failure. The [smallest possible largest integer weight](conjectures/searles-counterexample/MINIMUM.md) for an eight-atom counterexample is **100**.
+- **[Permutation-pattern intervals](conjectures/permutation-interval-unimodality/SEARCH_REPORT.md#replay-and-smaller-counterexample)** — Found a smaller counterexample to rank-unimodality. With a top permutation of length **372**, the rank sizes fall from 4,779,709 to 4,778,890, then rise to 4,786,406.
+- **[Skew Schur interlacing](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace)** — Found a **nine-letter counterexample**. Both polynomials have only real roots, yet their roots fail to alternate.
+- **[Erdős #1100 through seven prime factors](conjectures/erdos-1100/README.md)** — Determined the exact maximum counts of coprime consecutive divisor pairs for squarefree integers with one through seven prime factors. They are **1, 2, 4, 7, 13, 22, 38**.
+- **[Morse-link periodicity](conjectures/morse-link-valuations/THREE_ADIC_PERIODS.md)** — Determined the shortest eventual period and the first index where it starts modulo **every power of three**.
+- **[Set partitions through degree three](conjectures/set-partition-polynomials/CUBIC_REPORT.md)** — Proved that the polynomial counting blocks of size at least $j$ has only real roots whenever $j\ge4$ and $n<4j$.
+- **[Semiorder deletion at width two](conjectures/semiorder-deletion/README.md)** — Proved that every convex mixture of the two descent polynomials has only real roots when the width after deletion is at most two.
+
+## Proofs and research notes
 
 [Searles](#searles-fibonacci-conjecture) · [Counterexamples](#further-counterexamples) · [Parking functions and Airy zeros](#parking-functions-and-airy-zeros) · [Number theory](#number-theory) · [Polynomial roots](#polynomial-roots) · [Open searches](#open-searches)
 
