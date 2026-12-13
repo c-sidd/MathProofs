@@ -78,3 +78,11 @@ c++ -O3 -std=c++17 sturm_gmp.cpp $(pkg-config --cflags --libs gmpxx) -o /tmp/par
 set -o pipefail
 python3 verify_root_counts.py --through 144 --coefficients | /tmp/parking-sturm
 ```
+
+## Small independent coefficient check
+
+From this directory, run `python3 -B test_preference_words.py`. It enumerates every
+preference word of lengths 1 through 6, retains exactly those whose sorted entries
+satisfy `a_i <= i`, and counts strict excedances on the original word. Every coefficient
+is compared with both existing formulas. The first three rows are `[1]`, `[2, 1]`,
+and `[6, 9, 1]`; each checked row sums to `(n + 1)^(n - 1)`.
