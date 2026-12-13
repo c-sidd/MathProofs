@@ -1,0 +1,29 @@
+name: Verify small balanced arrays
+
+on:
+  push:
+    branches: [main]
+    paths: &array_paths
+      - .github/workflows/verify-balanced-arrays.yml
+      - conjectures/balanced-binary-arrays/verify_small_arrays.py
+      - conjectures/balanced-binary-arrays/search_arrays.py
+      - conjectures/skew-schur-ehrhart/search.py
+  pull_request:
+    branches: [main]
+    paths: *array_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Enumerate the 56 small labelled-array cases
+        working-directory: conjectures/balanced-binary-arrays
+        run: python3 -B verify_small_arrays.py
