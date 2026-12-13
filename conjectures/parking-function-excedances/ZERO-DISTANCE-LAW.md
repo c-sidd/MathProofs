@@ -8,6 +8,8 @@ Let $A$ be the reciprocal Airy transform and $P$ the limiting parking function o
 ```
 In particular arbitrarily large fixed multiples of the inverse-square scale are exceeded by a positive lower proportion of the zeros. The distribution concerns the limiting entire functions. No simultaneous finite parking polynomial limit is used.
 
+The [reciprocal-square Gaussian limit](RECIPROCAL-TAIL.md) sharpens this to $\nu((s,\infty))\sim 1/(2s)$ and proves smoothness of the density.
+
 ## A compact family of exponential sums
 
 For positive odd integers $m$ put $\lambda_m=1/m^2$ and $c_m=(-i)^{(m-1)/2}m^{-3/2}$. Let $H$ be the closure of $v(t)=(e^{i\lambda_m t})_m$ in the product of unit circles, with uniform (Haar) probability measure. For $v\in H$ set
