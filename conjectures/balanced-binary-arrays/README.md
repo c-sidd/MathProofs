@@ -10,6 +10,8 @@ The Python driver counts real roots exactly with Sturm's theorem, including mult
 
 ## Reproduce
 
+From this directory, run `python3 -B verify_small_arrays.py` for a dependency-free cross-check. It enumerates labelled arrays with one to four rows and columns at every row cap, then compares their counts by common column sum with the exact Python counter.
+
 Run from this directory with Python, a C++20 compiler and the Boost headers. On macOS with Homebrew Boost, build and run as follows.
 
 ```sh
