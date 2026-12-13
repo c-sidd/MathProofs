@@ -21,3 +21,10 @@ python3 conjectures/gao-gu-4-12/replay.py
 The script searches $k=1,2$ and $2\le n\le19$ by intersecting residue requirements. Its first conflict is at $k=2$ with $n=2,3,19$. It then computes each witness count both by path height after each step and by decomposition at the first return, then obtains the ordinary Catalan number by the binomial formula. It reproduces all three circulated integers exactly. A search can use the same height recurrence modulo a power of two and look for incompatible residue requirements as $n$ increases. A nonzero residue determines the exact valuation when it lies below the precision, while a zero residue gives a lower bound.
 
 This is an exact Python replay with the residue argument above. The Lean status of the circulated Gao–Gu result could not be verified from a primary source. The [workflow](../../catalog/COUNTEREXAMPLE_WORKFLOW.md) describes what a full Lean proof would need to connect.
+
+## Small independent path check
+
+From this directory, run `python3 -B test_dyck_paths.py` to enumerate every Dyck path
+of semilength 0 through 8. The test checks Catalan path counts and compares the sum
+of k = 2 weights with both existing recurrences. At semilength 2, `UUDD` weighs
+`1^4 * 3^4 = 81` and `UDUD` weighs `1^4 * 1^4 = 1`. The larger witness replay is unchanged.
