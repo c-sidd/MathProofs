@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "additional_polynomials_verified": 1824,
-  "completed_blocks": 390,
+  "additional_polynomials_verified": 1984,
+  "completed_blocks": 403,
   "frontier_state_limit": 1800000,
   "families": {
     "2,5": {
@@ -209,21 +209,21 @@
     },
     "2,3": {
       "baseline_rows": 0,
-      "verified_rows": 180,
-      "rounds": 10,
-      "weakest_at_n": 180
+      "verified_rows": 304,
+      "rounds": 15,
+      "weakest_at_n": 304
     },
     "2,6": {
       "baseline_rows": 0,
-      "verified_rows": 78,
-      "rounds": 10,
-      "weakest_at_n": 78
+      "verified_rows": 96,
+      "rounds": 14,
+      "weakest_at_n": 96
     },
     "2,7": {
       "baseline_rows": 0,
-      "verified_rows": 73,
-      "rounds": 10,
-      "weakest_at_n": 73
+      "verified_rows": 91,
+      "rounds": 14,
+      "weakest_at_n": 91
     },
     "3,11": {
       "baseline_rows": 0,
@@ -258,5 +258,5 @@
     }
   },
   "verified_witness_available": false,
-  "checkpoint_at_utc": "2026-12-12T12:46:01+00:00"
+  "checkpoint_at_utc": "2026-12-13T11:19:21+00:00"
 }
