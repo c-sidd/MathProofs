@@ -16,6 +16,8 @@ Z_N=N\sum_{m\ge1,\ m\text{ odd}} c_m v_m e^{-N^2/m^2},
 ```
 For real $N\to\infty$ we prove convergence to a centered circular complex Gaussian $Z$ with $\mathbb E|Z|^2=1/8$, including convergence of the expected log modulus. The latter requires separate control near zero.
 
+The [analytic extension of this Gaussian limit](BERGMAN-LIMIT.md) identifies a determinantal process for groups of zeros at a random height.
+
 ## Counting the relations that survive averaging
 
 A product of phases and conjugates has mean zero unless the signed sum of the corresponding reciprocal squares vanishes, in which case its mean is one. This follows by averaging on the defining flow.
