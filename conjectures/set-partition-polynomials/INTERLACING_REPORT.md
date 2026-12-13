@@ -71,3 +71,27 @@ Here are the constants for replaying the argument. Choose $\delta=1/(32DL)$ and 
 The additional computation compares the two existing exact coefficient recurrences, then checks positive definiteness of each consecutive pair's Bézout matrix by exact integer elimination. The certificate and its orientation are described in the original mathematical specification. Reproduce the strip check from this directory with `.venv/bin/python verify_interlacing_strip.py`. [Certificate specification](THEORY.md) · [Verifier](verify_interlacing_strip.py) · [Results](results/interlacing_strip.json)
 
 All 20,176 pairs passed. The check took 6.19 seconds wall time and 5.85 CPU seconds on one of eight logical cores. The analytic ranges above do not depend on the computation.
+
+### Optional cutoffs 101 through 110
+
+The verifier now accepts a cutoff range and a separate result path. From this directory:
+
+```sh
+python3 -B verify_interlacing_strip.py --first-cutoff 101 --last-cutoff 110 --output results/interlacing_strip_101_110.json
+```
+
+All **4,220** additional consecutive pairs passed both coefficient recurrences and the
+exact integer Bézout leading-minor check, including the transition into degree four.
+The coverage is `101 <= j <= 110` and `0 <= n < 4j`. The result records each cutoff's
+last index, minimum nonempty minor and source hashes. A failed certificate reports
+its first `(j,n)` and both coefficient vectors.
+
+The run took 4.16 seconds wall time and 4.08 CPU seconds on Python 3.14.6 with SymPy
+1.14.0, one worker and 16 visible logical CPUs on Windows. A local runner supplied
+an empty module for the unused Unix-only `resource` import in `research.py`; none of
+that module's APIs are called by this strip replay. The committed verifier remains
+runnable normally on Linux. This is finite evidence, not a proof of the general conjecture.
+
+No flags retains the original 4-through-100 range and result destination. A non-default
+range requires `--output` and refuses the baseline destination, keeping the original
+certificate separate. The extension result is [recorded separately](results/interlacing_strip_101_110.json).
