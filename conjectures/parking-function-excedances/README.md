@@ -8,7 +8,7 @@ The [intermediate-scale theorem](MESOSCOPIC.md) counts $\Theta(nh^2)$ roots insi
 
 If the surplus $r=n-m$ grows faster than $\sqrt n$ and stays $o(n)$, the [surplus crossover theorem](SURPLUS-CROSSOVER.md) finds order $r^2/n$ nonreal roots in every window $|\log t-2r/n|\le\epsilon r/n$ for fixed $\epsilon>0$. The [zero-free region](SURPLUS-ZERO-FREE.md) places the nearest root in the log coordinate between $(\sqrt2-o(1))r/n$ and $(2+o(1))r/n$.
 
-For $\sqrt n=o(r)$ and $r=o(n^{4/5})$, the [parabolic window](PARABOLIC-WINDOW.md) relates the limiting roots to Chernoff's distribution and gives their scale $(r/n^2)^{1/3}$ about the finite transition center.
+For $\sqrt n=o(r)$ and $r=o(n^{4/5})$, the [parabolic window](PARABOLIC-WINDOW.md) relates the limiting roots to Chernoff's distribution and gives their scale $(r/n^2)^{1/3}$ about the finite transition center. The [complex zero count](CHERNOFF-ZEROS.md) gives the leading cubic constant and a vertical strip containing every limiting zero.
 
 The [critical surplus window](CRITICAL-SURPLUS.md) resolves individual roots near the finite transition center when $r=o(n)$ and $r/n^{4/5}$ tends to a positive constant or infinity. A Brownian motion with parabolic drift enters the limit at the $n^{4/5}$ scale.
 

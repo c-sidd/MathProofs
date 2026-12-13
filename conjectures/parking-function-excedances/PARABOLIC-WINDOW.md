@@ -28,6 +28,8 @@ D(z/2)D(-z/2)=2p(z/4)\qquad(z\in\mathbb R).
 ```
 Indeed [Groeneboom, Lalley and Temme, equations (3.7)–(3.8)](https://arxiv.org/pdf/1305.6053#page=8) identify their function $\phi(t)$ as $e^{-2t^3/3}D(-2t)$ and the density as $\phi(t)\phi(-t)/2$. Starting at time $t$ at height $-x$ gives increments $B_u-2tu-u^2$, explaining both the sign and the scaling. We derive the boundary derivative below without needing a formula for the density.
 
+The [complex zero count](CHERNOFF-ZEROS.md) sharpens the cubic bound to $R^3/(96\pi)$ asymptotically for the limiting parking function $eD(z/2)/2$ and shows concentration near the imaginary axis.
+
 ## Start with a finite portion of the street
 
 Fix real $z$, put $q=z/2$, and use independent preferences with row weights $t^{\mathbf1_{j>i}}$. Let $S_k$ count preferences in the last $k$ spots. For $A>1$ first check only the inequalities $S_k\le k$ through $l=\lfloor AL\rfloor$. The mean calculation in the [critical window](CRITICAL-SURPLUS.md#separating-the-last-block) gives
