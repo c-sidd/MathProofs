@@ -55,3 +55,16 @@ proof=conjectures/erdos-1100
 c++ -O3 -std=c++20 "$proof/structured_orders.cpp" -o /tmp/erdos-1100-structured
 /tmp/erdos-1100-structured
 ```
+
+### Optional direct sorting through 18 weights
+
+Run `python3 -B conjectures/erdos-1100/verify_divisors.py --structured-through 18`
+from the repository root. The direct integer subset sums, distinctness check and
+disjoint-mask count are reused without calling the optimized C++ checker. The new
+three-multiple counts at 17 and 18 weights are 3,633 and 5,726; the four-multiple counts
+are 3,825 and 6,230. All earlier certificates are also checked. The default remains
+16 weights; `--structured-through 17` selects just the first extra size.
+
+The full 18-weight command passed in 1.47 seconds wall time on Windows with Python
+3.14.6, one process, on a machine reporting 16 logical CPUs. These are counts for
+specific constructions; unrestricted maxima at these sizes remain open.
