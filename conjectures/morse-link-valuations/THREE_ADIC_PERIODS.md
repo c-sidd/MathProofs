@@ -73,3 +73,29 @@ lean +leanprover/lean4:v4.19.0 conjectures/morse-link-valuations/PurePeriodCount
 ~~~
 
 The Python verifier independently scans the original modular path counts through precision nine as a sanity check. Lean checks the finite parity table and the height-truncated witness by kernel reduction. The transient cycle uses native evaluation. The pure-period counterexample also starts from an untruncated weighted-prefix recurrence in Lean and proves the correctness of the eight-height modular dynamic program, including why paths at the omitted height have zero contribution. Kernel reduction checks the residues. The counterexample theorem reports only `propext` and `Quot.sound`. The all-precision minimal-period argument is the written proof above.
+
+## Independent height-matrix replay
+
+From this directory, run `python3 -B check_period_matrix.py`. It constructs the
+weighted height transition matrix directly and computes `(T^(2n))[0,0]` by binary
+matrix exponentiation, independently of the path-sequence scan. The up-step from
+height `h` has weight `(2h+1)^2`; every down-step has weight 1.
+
+Modulo `3^r`, put `H = (3^ceil(r/2)-1)/2`. Any path that exceeds height H contains
+the up-step from H, whose weight is `3^(2*ceil(r/2)) = 0 mod 3^r`. Omitting those
+paths is therefore exact; heights 0 through H suffice for every index tested.
+
+| r | Modulus | Period | Start | At start | One period later | Before start | One period later |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 27 | 2 | 1 | 1 | 1 | 1 | 10 |
+| 4 | 81 | 6 | 1 | 1 | 1 | 1 | 64 |
+| 5 | 243 | 18 | 1 | 1 | 1 | 1 | 145 |
+| 6 | 729 | 54 | 1 | 1 | 1 | 1 | 388 |
+| 7 | 2187 | 162 | 2 | 10 | 10 | 1 | 730 |
+| 8 | 6561 | 486 | 2 | 10 | 10 | 1 | 5104 |
+
+The script also explicitly checks `L_1 = 1` and `L_163 = 730` modulo 2187.
+The preceding mismatch rules out starting the stated period one index earlier.
+Agreement at the displayed boundary alone does not prove agreement for every later
+index, or minimality among all possible periods; those are established by the written
+argument above. The replay passed with Python 3.14.6 using only the standard library.
