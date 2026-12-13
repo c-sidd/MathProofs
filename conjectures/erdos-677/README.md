@@ -9,3 +9,10 @@ No equal LCMs found in **3,200,000 cases**. For each length and earlier start be
 | 17–24 | 1–50,000 |
 
 [Search proof and replay](SEARCH.md)
+
+## Small independent quotient check
+
+From this directory, run `python3 -B test_quotient.py`. It checks all 4,000 intervals
+with lengths 5 through 24 and starts 1 through 200 against the direct product divided
+by the direct LCM. A failure identifies the first mismatching start and length.
+This fast regression check does not run the collision search or extend its coverage.
