@@ -98,3 +98,7 @@ Run [simulate_bergman.py](simulate_bergman.py) with NumPy. It uses the finite od
 | 256 | 0.6900 | 0.3300 | 1 |
 
 The limiting empty probability is about 0.68854 and the limiting process has mean count $1/3$. Truncation, mesh errors and sampling variability limit these comparisons. The proof uses no simulated values.
+
+## Direct check on the Airy transform
+
+A separate [finite-height certificate](BERGMAN-CHECK.md) encloses the empty probability for $Y$ uniform on $[12,13]$ and $N=5$ between $29500/40960$ and $29502/40960$. It uses Airy residues and covers the whole height interval. The asymptotic theorem supplies no convergence rate at these parameters.
