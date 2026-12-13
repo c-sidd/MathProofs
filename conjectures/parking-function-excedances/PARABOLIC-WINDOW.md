@@ -22,6 +22,8 @@ The limit uses the unique entire continuation of $D$. It is positive on the real
 \sim (r/n^2)^{1/3}\min_{D(z/2)=0}|z|.
 ```
 
+The [closest-pair certificate](CHERNOFF-NEAREST.md) isolates two simple zeros attaining this minimum and encloses the minimum between $9.52930803828041082022$ and $9.52930803828041082024$.
+
 There is a direct interpretation of the product of the limits on opposite sides of the center. If $p$ denotes the density of the location of the maximum of two-sided Brownian motion minus $u^2$, then
 ```math
 D(z/2)D(-z/2)=2p(z/4)\qquad(z\in\mathbb R).
