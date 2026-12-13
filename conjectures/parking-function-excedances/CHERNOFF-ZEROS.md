@@ -10,6 +10,8 @@ N_p(R)\sim\frac{4R^3}{3\pi}.
 ```
 All zeros of each function lie in a vertical strip. For every fixed $\epsilon>0$, only $O_\epsilon(R)$ of the zeros counted in each disk have $|\operatorname{Re}z|\ge\epsilon$. In particular almost all zeros approach the imaginary axis in absolute horizontal distance.
 
+The [local counting theorem](CHERNOFF-LOCAL.md) gives an $O(R\sqrt{\log R})$ remainder in all three disk counts and controls shrinking height intervals. In each unit height interval at height $T$, all but a vanishing proportion of the zeros lie within $(\log T)^2/T^2$ of the imaginary axis.
+
 The [recurrence theorem and certificate](CHERNOFF-BAND.md) show that the exceptional count is genuinely of linear order for a fixed positive distance from the axis. In the parking coordinate, simple zeros recur with bounded vertical gaps even in $1.26442<\operatorname{Re}z<1.28744$.
 
 For the finite parking polynomials the count applies in **iterated limits**. In the notation of the parabolic window, first take $n\to\infty$ with $\sqrt n=o(r)$ and $r=o(n^{4/5})$, counting roots in $|\sqrt L(\log t-s_n)|\le R$. At each radius avoiding zeros on the limiting circle this count eventually equals $N_P(R)$. Then take $R\to\infty$. No rate of simultaneous growth of $R$ with $n$ is asserted.
